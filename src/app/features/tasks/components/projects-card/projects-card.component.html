@@ -1,8 +1,8 @@
 <mat-card class="proj-card" appearance="outlined">
-  <img mat-card-image src="https://material.angular.io/assets/img/examples/shiba2.jpg" alt="Photo of a Shiba Inu">
-  <mat-card-content>
-    <p>
-     Daily tasks
-    </p>
-  </mat-card-content>
+  <div class="proj-cover" [style.background]="background()">
+    <mat-icon class="proj-star" fontIcon="star_outline"></mat-icon>
+  </div>
+  <mat-card-footer class="proj-footer">
+    <span class="proj-name">{{ project().projectName }}</span>
+  </mat-card-footer>
 </mat-card>

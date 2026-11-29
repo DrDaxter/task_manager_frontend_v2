@@ -1,0 +1,20 @@
+.dialog-fields {
+  display: flex;
+  flex-direction: column;
+  min-width: 280px;
+  padding-top: 8px;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.dialog-error {
+  margin: 0;
+  color: var(--tm-text-error);
+  font-size: 13px;
+}
+
+mat-spinner {
+  display: inline-block;
+}

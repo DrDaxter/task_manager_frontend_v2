@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import Keycloak, { KeycloakProfile } from 'keycloak-js';
-import { ClientProfile } from '../interfaces/ClientKeycloak.interface';
+import { ClientProfile } from '../models/ClientKeycloak.interface';
 import { defer, Observable } from 'rxjs';
 
 @Injectable({

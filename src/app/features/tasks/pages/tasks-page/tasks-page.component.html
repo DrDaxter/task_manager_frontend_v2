@@ -1,13 +1,37 @@
-<div class="proj-content">
-    <div class="card-content">
-        <app-projects-card></app-projects-card>
+<section class="boards-page">
+  <header class="boards-header">
+    <mat-icon fontIcon="person_outline"></mat-icon>
+    <h2>Tus proyectos</h2>
+  </header>
+
+  @if (loading()) {
+    <div class="boards-loading">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  } @else {
+    <div class="proj-content">
+      @for (project of projects(); track project.id) {
+        <app-projects-card
+          [project]="project"
+          [background]="getBackground($index)"
+        ></app-projects-card>
+      }
+
+      <mat-card
+        class="new-proj-card"
+        appearance="outlined"
+        role="button"
+        tabindex="0"
+        (click)="openCreateProject()"
+        (keydown.enter)="openCreateProject()"
+        (keydown.space)="$event.preventDefault(); openCreateProject()"
+      >
+        <mat-card-content>Crear un proyecto nuevo</mat-card-content>
+      </mat-card>
     </div>
 
-    <div class="card-content">
-        <app-projects-card></app-projects-card>
-    </div>
-
-    <div class="card-content">
-        <app-projects-card></app-projects-card>
-    </div>
-</div>
+    @if (projects().length === 0) {
+      <p class="boards-empty">Aún no tienes proyectos.</p>
+    }
+  }
+</section>

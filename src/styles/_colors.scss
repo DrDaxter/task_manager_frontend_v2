@@ -15,6 +15,14 @@
   --tm-surface-card: #fff;
   --tm-card-shadow: 0 1px 1px #091e4240, 0 0 1px #091e424f;
 
+  // Tablero (canvas de listas)
+  --tm-board-header-bg: rgba(0, 0, 0, 0.24);
+  --tm-list-bg: #f1f2f4;
+  --tm-add-list-bg: rgba(255, 255, 255, 0.24);
+  --tm-add-list-bg-hover: rgba(255, 255, 255, 0.32);
+  --tm-input-border: #8590a2;
+  --tm-input-focus: #388bff;
+
   // Fondos de proyectos (estilo Trello)
   --tm-board-default: #0079bf;
   --tm-board-blue: linear-gradient(135deg, #0c66e4 0%, #37b4c3 100%);

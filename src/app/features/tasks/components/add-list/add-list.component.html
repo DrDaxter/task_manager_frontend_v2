@@ -1,0 +1,30 @@
+@if (editing()) {
+  <form class="add-list-form" (ngSubmit)="submit()" (keydown.escape)="close()">
+    <input
+      #nameInput
+      class="add-list-input"
+      [formControl]="name"
+      placeholder="Introduce el nombre de la lista…"
+      aria-label="Nombre de la lista"
+      autocomplete="off"
+      maxlength="100"
+    />
+    <div class="add-list-actions">
+      <button mat-flat-button type="submit">Añadir lista</button>
+      <button
+        mat-icon-button
+        type="button"
+        class="add-list-close"
+        aria-label="Cancelar"
+        (click)="close()"
+      >
+        <mat-icon fontIcon="close"></mat-icon>
+      </button>
+    </div>
+  </form>
+} @else {
+  <button type="button" class="add-list-button" (click)="open()">
+    <mat-icon fontIcon="add"></mat-icon>
+    Añade una lista
+  </button>
+}

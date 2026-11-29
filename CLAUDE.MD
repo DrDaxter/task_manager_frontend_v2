@@ -53,15 +53,8 @@ src/
 
 ## Current focus
 
-Sorry there was a confusion, the modal should save projects instead of tasks, so remove the fields that you just added and create the new fields which will be:
-
-```
-"projectName": "string",
-"description": "string",
-"userId": "string"
-```
-
-To save the project use the post `http://localhost:5227/api/Project`
+Clicking the project card I need to see a redirect to a new page which will contain all the task, at first the canva shoul be empty, there shoul be a buttom to add a new task list, when clicking the buttom it should display a input to insert the name of the list (like trello canva).
+Do not implemennt service yet only desing.
 
 <!-- inside the create project modal I want to add a new fields which will be: description, limit date, project (project name will be a select with the projects list, use this endpoint: http://localhost:5227/api/Project) and priority (priority should have two options: prioridad alta y prioridad media).
 To shave the date you have to use `http://localhost:5227/api/Task` the request is

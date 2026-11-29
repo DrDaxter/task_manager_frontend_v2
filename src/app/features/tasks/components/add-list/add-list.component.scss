@@ -1,0 +1,71 @@
+:host {
+  display: block;
+  flex: 0 0 272px;
+  width: 272px;
+}
+
+.add-list-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: var(--tm-add-list-bg);
+  color: var(--tm-text-inverse);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--tm-add-list-bg-hover);
+  }
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.add-list-form {
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--tm-list-bg);
+  box-shadow: var(--tm-card-shadow);
+}
+
+.add-list-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border: 1px solid var(--tm-input-border);
+  border-radius: 4px;
+  background: var(--tm-surface-card);
+  color: var(--tm-text-primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+
+  &:focus {
+    border-color: var(--tm-input-focus);
+    box-shadow: inset 0 0 0 1px var(--tm-input-focus);
+  }
+}
+
+.add-list-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.add-list-close {
+  color: var(--tm-text-secondary);
+}

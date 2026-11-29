@@ -12,8 +12,13 @@
     <div class="proj-content">
       @for (project of projects(); track project.id) {
         <app-projects-card
+          role="link"
+          tabindex="0"
+          [attr.aria-label]="'Abrir ' + project.projectName"
           [project]="project"
           [background]="getBackground($index)"
+          (click)="openProject(project, $index)"
+          (keydown.enter)="openProject(project, $index)"
         ></app-projects-card>
       }
 

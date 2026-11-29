@@ -8,6 +8,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
+import { ProjectBoardState } from '../project-board/project-board.component';
 import {
   CreateProjectDialogComponent,
   CreateProjectDialogData,
@@ -28,6 +30,7 @@ export class TasksPageComponent implements OnInit {
   private readonly keycloakService = inject(KeycloakService);
   private readonly projectService = inject(ProjectsService);
   private readonly dialog = inject(MatDialog);
+  private readonly router = inject(Router);
 
   // Trello-like background colors (defined in styles/_colors.scss), assigned by position
   readonly backgrounds = [
@@ -85,6 +88,14 @@ export class TasksPageComponent implements OnInit {
           this.projects.update((projects) => [...projects, project]);
         }
       });
+  }
+
+  openProject(project: Project, index: number): void {
+    const state: ProjectBoardState = {
+      project,
+      background: this.getBackground(index),
+    };
+    this.router.navigate(['/tasksPage/project', project.id], { state });
   }
 
   getBackground(index: number): string {

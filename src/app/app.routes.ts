@@ -25,4 +25,11 @@ export const routes: Routes = [
         (m) => m.TasksPageComponent,
       ),
   },
+  {
+    path: 'tasksPage/project/:id',
+    loadComponent: () =>
+      import(
+        './features/tasks/pages/project-board/project-board.component'
+      ).then((m) => m.ProjectBoardComponent),
+  },
 ];

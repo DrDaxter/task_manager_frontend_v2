@@ -4,3 +4,9 @@ export interface Project {
   description: string;
   userId: string;
 }
+
+export interface CreateProjectRequest {
+  projectName: string;
+  description: string;
+  userId: string;
+}

@@ -17,7 +17,15 @@
         ></app-projects-card>
       }
 
-      <mat-card class="new-proj-card" appearance="outlined">
+      <mat-card
+        class="new-proj-card"
+        appearance="outlined"
+        role="button"
+        tabindex="0"
+        (click)="openCreateProject()"
+        (keydown.enter)="openCreateProject()"
+        (keydown.space)="$event.preventDefault(); openCreateProject()"
+      >
         <mat-card-content>Crear un proyecto nuevo</mat-card-content>
       </mat-card>
     </div>

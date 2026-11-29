@@ -1,0 +1,38 @@
+<h2 mat-dialog-title>Crear proyecto</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-dialog-content class="dialog-fields">
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre del proyecto</mat-label>
+      <input matInput formControlName="projectName" autocomplete="off" maxlength="100" />
+      @if (form.controls.projectName.hasError('required')) {
+        <mat-error>El nombre es obligatorio</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Descripción</mat-label>
+      <textarea matInput formControlName="description" rows="3"></textarea>
+      @if (form.controls.description.hasError('required')) {
+        <mat-error>La descripción es obligatoria</mat-error>
+      }
+    </mat-form-field>
+
+    @if (errorMessage()) {
+      <p class="dialog-error">{{ errorMessage() }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close [disabled]="saving()">
+      Cancelar
+    </button>
+    <button mat-flat-button type="submit" [disabled]="form.invalid || saving()">
+      @if (saving()) {
+        <mat-spinner diameter="18"></mat-spinner>
+      } @else {
+        Crear
+      }
+    </button>
+  </mat-dialog-actions>
+</form>

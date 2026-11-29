@@ -1,12 +1,17 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ProjectsCardComponent } from '../../components/projects-card/projects-card.component';
 import { KeycloakService } from '../../../../core/services/keycloak.service';
-import { map, switchMap } from 'rxjs';
+import { switchMap, tap } from 'rxjs';
 import { ProjectsService } from '../../services/projects.service';
 import { Project } from '../../../../core/models/project.model';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDialog } from '@angular/material/dialog';
+import {
+  CreateProjectDialogComponent,
+  CreateProjectDialogData,
+} from '../../components/create-project-dialog/create-project-dialog.component';
 
 @Component({
   selector: 'app-tasks-page',
@@ -22,6 +27,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 export class TasksPageComponent implements OnInit {
   private readonly keycloakService = inject(KeycloakService);
   private readonly projectService = inject(ProjectsService);
+  private readonly dialog = inject(MatDialog);
 
   // Trello-like background colors (defined in styles/_colors.scss), assigned by position
   readonly backgrounds = [
@@ -35,6 +41,7 @@ export class TasksPageComponent implements OnInit {
 
   readonly projects = signal<Project[]>([]);
   readonly loading = signal(true);
+  readonly userId = signal<string | null>(null);
 
   ngOnInit(): void {
     this.getProjects();
@@ -44,8 +51,10 @@ export class TasksPageComponent implements OnInit {
     this.keycloakService
       .getUserId()
       .pipe(
-        map((item) => item.id),
-        switchMap((userId) => this.projectService.getProjectsByUserId(userId)),
+        tap((profile) => this.userId.set(profile.id)),
+        switchMap((profile) =>
+          this.projectService.getProjectsByUserId(profile.id),
+        ),
       )
       .subscribe({
         next: (projects) => {
@@ -59,8 +68,26 @@ export class TasksPageComponent implements OnInit {
       });
   }
 
+  openCreateProject(): void {
+    const userId = this.userId();
+    if (!userId) {
+      return;
+    }
+
+    this.dialog
+      .open<CreateProjectDialogComponent, CreateProjectDialogData, Project>(
+        CreateProjectDialogComponent,
+        { data: { userId }, width: '440px', autoFocus: 'first-tabbable' },
+      )
+      .afterClosed()
+      .subscribe((project) => {
+        if (project) {
+          this.projects.update((projects) => [...projects, project]);
+        }
+      });
+  }
+
   getBackground(index: number): string {
-    console.log(index % this.backgrounds.length);
     return this.backgrounds[index % this.backgrounds.length];
   }
 }

@@ -50,3 +50,29 @@ src/
 ├── assets/                        # Imágenes, fuentes, íconos y archivos estáticos
 └── environments/                  # Configuración por ambiente
 ```
+
+## Current focus
+
+Sorry there was a confusion, the modal should save projects instead of tasks, so remove the fields that you just added and create the new fields which will be:
+
+```
+"projectName": "string",
+"description": "string",
+"userId": "string"
+```
+
+To save the project use the post `http://localhost:5227/api/Project`
+
+<!-- inside the create project modal I want to add a new fields which will be: description, limit date, project (project name will be a select with the projects list, use this endpoint: http://localhost:5227/api/Project) and priority (priority should have two options: prioridad alta y prioridad media).
+To shave the date you have to use `http://localhost:5227/api/Task` the request is
+
+```
+{
+  "taskName": "string",
+  "description": "string",
+  "priorityType": "string",
+  "limitDate": "2026-11-29T22:40:08.178Z",
+  "userId": 0,
+  "projectId": 0
+}
+``` -->

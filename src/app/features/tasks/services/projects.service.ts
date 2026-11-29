@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { Project } from '../../../core/models/project.model';
 
 @Injectable({
   providedIn: 'root',
@@ -11,8 +12,8 @@ export class ProjectsService {
 
   private readonly httpClient = inject(HttpClient);
 
-  getProjectsByUserId(userId: string): Observable<any> {
-    return this.httpClient.get(
+  getProjectsByUserId(userId: string): Observable<Project[]> {
+    return this.httpClient.get<Project[]>(
       this.baseUrl + '/Project/GetProjectsByUserId/' + userId,
     );
   }

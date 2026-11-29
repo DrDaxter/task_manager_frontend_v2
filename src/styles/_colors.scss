@@ -1,0 +1,25 @@
+// Paleta global de colores (CSS custom properties)
+:root {
+  // Texto
+  --tm-text-primary: #172b4d;
+  --tm-text-secondary: #44546f;
+  --tm-text-subtle: #626f86;
+  --tm-text-inverse: #fff;
+
+  // Superficies
+  --tm-surface-neutral: #091e420f;
+  --tm-surface-neutral-hover: #091e4224;
+  --tm-overlay: rgba(0, 0, 0, 0.15);
+  --tm-overlay-hover: rgba(0, 0, 0, 0.3);
+  --tm-surface-card: #fff;
+  --tm-card-shadow: 0 1px 1px #091e4240, 0 0 1px #091e424f;
+
+  // Fondos de proyectos (estilo Trello)
+  --tm-board-default: #0079bf;
+  --tm-board-blue: linear-gradient(135deg, #0c66e4 0%, #37b4c3 100%);
+  --tm-board-green: linear-gradient(135deg, #1f845a 0%, #4bce97 100%);
+  --tm-board-red: linear-gradient(135deg, #c9372c 0%, #f87168 100%);
+  --tm-board-purple: linear-gradient(135deg, #6e5dc6 0%, #e774bb 100%);
+  --tm-board-orange: linear-gradient(135deg, #e2b203 0%, #fea362 100%);
+  --tm-board-dark: linear-gradient(135deg, #172b4d 0%, #44546f 100%);
+}
